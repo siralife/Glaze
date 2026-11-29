@@ -1291,6 +1291,62 @@ document.addEventListener("keydown", function(event) {
 });
 
 </script>
+
+<script>
+
+const originalOpenGallery = openGallery;
+const originalCloseGallery = closeGallery;
+
+let galleryHistoryActive = false;
+
+history.scrollRestoration = "manual";
+
+/* OPEN FULLSCREEN */
+openGallery = function(index) {
+
+    if (!galleryHistoryActive) {
+
+        history.pushState(
+            { galleryOpen: true },
+            "",
+            window.location.href
+        );
+
+        galleryHistoryActive = true;
+    }
+
+    originalOpenGallery(index);
+};
+
+
+/* CLOSE FULLSCREEN */
+closeGallery = function(event) {
+
+    originalCloseGallery(event);
+
+    if (galleryHistoryActive) {
+
+        galleryHistoryActive = false;
+
+        history.back();
+    }
+};
+
+
+/* HANDLE BACK BUTTON */
+window.addEventListener("popstate", function() {
+
+    if (galleryHistoryActive) {
+
+        galleryHistoryActive = false;
+
+        originalCloseGallery();
+    }
+
+});
+
+</script>
+	
 <br>
 <div class="blog-title-wrapper">
 <div class="blog-title bigger">Unisex Set of 3<span style="font-size: 10px;"></span></div>
